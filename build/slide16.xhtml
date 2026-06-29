@@ -1,0 +1,32 @@
+<!DOCTYPE html
+  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>CEEN 2026XSLT pour les paresseux</title>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
+      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+   <body>
+      <main class="slide ">
+         
+         <h1>ODD By Example</h1>
+         
+         <p>La feuille de transformation <code>oddbyexample.xsl</code> permet de générer automatiquement un schéma ODD à partir d’une instance TEI ou d’un
+            corpus de fichiers.</p>
+         
+         <p>OxygenXML :</p>
+         
+         <ul>
+            
+            <li>Chemin xsl : <code>${frameworks}/tei/xml/tei/stylesheet/tools/oddbyexample.xsl</code></li>
+            
+            <li>Options avancées/Template ("-it") : <code>main</code></li>
+            </ul>
+         
+         <p>Ligne de commande :</p>
+         
+         <pre><code class="language-bash">
+saxon /tmp/tei/share/xml/tei/stylesheet/tools/oddbyexample.xsl -o:./hugo.odd.xml -it:main -s:./hugo.xml
+                    </code></pre>
+         </main><script>hljs.highlightAll();</script></body>
+</html>

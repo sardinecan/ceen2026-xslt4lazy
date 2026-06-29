@@ -1,0 +1,60 @@
+<!DOCTYPE html
+  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>CEEN 2026XSLT pour les paresseux</title>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
+      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+   <body>
+      <main class="slide ">
+         
+         <h1>Inclure/importer une XSLT</h1>
+         
+         <p>Outre l’utilisation des paramètres, les TEI <em>Stylesheets</em> peuvent être appelées à l’intérieur d’une autre feuille XSLT.</p>
+         
+         <ul>
+            
+            <li><code>&lt;xsl:import/&gt;</code> : les règles du module dans lequel on importe ont la prééminence sur les règles du
+               module importé</li>
+            
+            <li><code>&lt;xsl:include/&gt;</code> : pas de prééminence (erreur ou alerte)</li>
+            </ul>
+         
+         <p>Exercice</p>
+         
+         <ul>
+            
+            <li>Créez une nouvelle feuille de transformation XSLT</li>
+            
+            <li>
+               inclure la feuille de transformations <code>html.xsl</code> :
+               
+               <ul>
+                  
+                  <li>Chemin OxygenXML : <code>${frameworks}/tei/xml/tei/stylesheet/html/html.xsl</code></li>
+                  
+                  <li>en ligne : <code>https://www.tei-c.org/release/xml/tei/stylesheet/html/html.xsl</code></li>
+                  </ul>
+               </li>
+            
+            <li>
+               ajoutez les différents paramètres utilisés précédemment avec <code>&lt;xsl:param/&gt;</code>
+               
+               <pre><code class="language-xml">
+&lt;xsl:param name="numberHeadings" select="'false'"/&gt;
+&lt;xsl:param name="autoEndNotes" select="'true'"/&gt;
+&lt;xsl:param name="footnoteBackLink" select="'true'"/&gt;
+    
+&lt;xsl:param name="documentationLanguage" select="'fr'"/&gt;
+&lt;xsl:param name="lang" select="'fr'"/&gt;
+&lt;xsl:param name="doclang" select="'fr'"/&gt;
+    
+&lt;xsl:param name="cssFile" select="'/chemin/vers/hugo.css'"/&gt;
+                            </code></pre>
+               </li>
+            
+            <li>Enfin, appliquez la transformation sur le fichier <code>hugo.xml</code>.</li>
+            </ul>
+         </main><script>hljs.highlightAll();</script></body>
+</html>

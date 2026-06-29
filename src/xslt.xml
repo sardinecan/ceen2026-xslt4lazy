@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml"
+	schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-stylesheet type="text/xsl" href="tei2slide.xsl"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>CEEN 2026</title>
+                <title type="subtitle">XSLT pour les paresseux</title>
+                <author>Josselin Morvan (université de Rouen Normandie)</author>
+            </titleStmt>
+            <publicationStmt>
+                <p>Document nativement numérique</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Document nativement numérique</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div type="lesson">
+                <div type="slide" rend="titlePage">
+                    <head>XSLT pour les 🦥</head>
+                </div>
+                <div type="slide">
+                    <head>Contenu de la formation</head>
+                    <list>
+                        <item>
+                            Les TEI <emph>Stylesheets</emph>
+                            <list>
+                                <item>pour qui ?</item>
+                                <item>pour quoi ?</item>
+                                <item>comment ?</item>
+                            </list>
+                        </item>
+                    </list>
+                    <p>(Oui, c’est un plan de… <emph>bradypus</emph>)</p>
+                </div>
+                <div type="slide">
+                    <head>Les TEI <emph>Stylesheets</emph></head>
+                    <p>Les TEI <emph>Stylesheets</emph> sont une bibliothèque de feuilles XSLT (3.0) et XSL-FO développée par Sebastian Rahtz et maintenue par le Consortium TEI.</p>
+                    <figure>
+                        <graphic width="300px" url="https://avatars.githubusercontent.com/u/795754?v=4"/>
+                        <figDesc>Sebastian Patrick Quintus Rahtz (S.P.Q.R) 1955-2016</figDesc>
+                    </figure>
+                    <p>Elles permettent de convertir des documents TEI vers de nombreux formats (XHTML, LaTeX, PDF, EPUB, DOCX, Markdown, etc.) et inversement !</p>
+                    <!-- utilisation du format TEI comme pivot -->
+                    <figure>
+                        <table>
+                            <row role="label">
+                                <cell>name</cell>
+                                <cell>Description</cell>
+                                <cell>from TEI</cell>
+                                <cell>to TEI</cell>
+                            </row>
+                            <row>
+                                <cell>bibtex</cell>
+                                <cell>LaTeX BibTeX</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>cocoa</cell>
+                                <cell>Cocoa simple markup</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>csv</cell>
+                                <cell>Comma-separated values (TEI tables only)</cell>
+                                <cell>x</cell>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>docbook</cell>
+                                <cell>Docbook 5.0</cell>
+                                <cell>x</cell>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>docx</cell>
+                                <cell>Microsoft Word (OOXML)</cell>
+                                <cell>x</cell>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>dtd</cell>
+                                <cell>XML DTD (from ODD)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>epub3</cell>
+                                <cell>ePub version 3</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>epub</cell>
+                                <cell>ePub</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>fo</cell>
+                                <cell>XSL Formatting Objects</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>html5</cell>
+                                <cell>HTML5 </cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>html</cell>
+                                <cell>HTML (also used by ePub)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>json</cell>
+                                <cell>JSON (minimal)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>latex</cell>
+                                <cell>LaTeX</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>markdown</cell>
+                                <cell>Markdown</cell>
+                                <cell>x</cell>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>nlm</cell>
+                                <cell>NLM</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>odd</cell>
+                                <cell>TEI compiled ODD</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>odt</cell>
+                                <cell>OpenOffice (ODF)</cell>
+                                <cell>x</cell>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>p4</cell>
+                                <cell>TEI P4</cell>
+                                <cell/>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>pdf</cell>
+                                <cell>PDF (generated by running LaTeX)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>rdf</cell>
+                                <cell>RDF (CIDOC CRM)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>relaxng</cell>
+                                <cell>RELAX NG schema (from ODD)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>rnc</cell>
+                                <cell>RELAX NG schema (compact format)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>schematron</cell>
+                                <cell>Schematron schema (from ODD)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>tbx</cell>
+                                <cell>TBX</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>tcp</cell>
+                                <cell>Text Creation Partnership P4 XML</cell>
+                                <cell/>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>tite</cell>
+                                <cell>TEI Tite capture format</cell>
+                                <cell/>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>txt</cell>
+                                <cell>Plain text</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>verbatimxml </cell>
+                                <cell>Pretty-printed XML</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                            <row>
+                                <cell>wordpress</cell>
+                                <cell>Wordpress</cell>
+                                <cell/>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>xlsx</cell>
+                                <cell>Excel (OOXML)</cell>
+                                <cell/>
+                                <cell>x</cell>
+                            </row>
+                            <row>
+                                <cell>xsd</cell>
+                                <cell>W3C schema (from ODD)</cell>
+                                <cell>x</cell>
+                                <cell/>
+                            </row>
+                        </table>
+                        <figDesc>Sebastian Rahtz, <ref target="XSL stylesheets for TEI XML"><emph>XSL Stylesheets for TEI XML</emph></ref>, 2014.</figDesc>
+                    </figure>
+                </div>
+                <div type="slide">
+                    <head>Pourquoi utiliser les TEI <emph>Stylesheets</emph> ?</head>
+                    <p><hi rend="bold">Intérêts</hi></p>
+                    <list>
+                        <item>gain de temps pour les transformations courantes</item>
+                        <item>bonne couverture des usages éditoriaux standards</item>
+                        <item>paramétrage riche sans devoir tout programmer</item>
+                        <item>projet communautaire et <emph>open source</emph> (partage des « profiles »)</item>
+                    </list>
+                    <p><hi rend="bold">Limites</hi></p>
+                    <list>
+                        <item>tous les éléments/attributs TEI ne sont pas traités</item>
+                        <item>toutes les convertions complètes et/ou bidirectionnelles</item>
+                        <item>une personnalisation XSLT devient vite nécessaire pour les projets éditoriaux avancés</item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>Distributions</head>
+                    <p>Les <emph>Stylesheets</emph> sont distribuées sous plusieurs formes :</p>
+                    <list>
+                        <item>
+                            <ref target="https://github.com/TEIC/Stylesheets">Repo Github</ref>, pour une installation locale et une utilisation en ligne de commande. Nécessite :
+                            <list>
+                                <item><code>Java JDK &lt; 21</code> pour <code>Saxon</code></item>
+                                <item>certaines transformations requièrent <ref target="https://ant.apache.org/">ANT</ref></item>
+                                <item>un fichier <code>make</code> permet de les installer automatiquement</item>
+                                <item>les exécutables doivent être ajoutés dans le <code>PATH</code></item>
+                            </list>
+                        </item>
+                        <item>Paquet Debian <ref target="https://packages.tei-c.org/deb/">https://packages.tei-c.org/deb/</ref> (toujours maintenu ?)</item>
+                        <item>TEIGarage (ex OxGarage), application RESTful en ligne <ref target="https://oxgarage.tei-c.org/">https://oxgarage.tei-c.org/</ref></item>
+                        <item>TEI Roma (via TEIGarage)</item>
+                        <item>Frameworks OxygenXML (installé par défaut)</item>
+                    </list>
+                    <p>Documentation : <ref target="https://www.tei-c.org/release/doc/tei-xsl/">https://www.tei-c.org/release/doc/tei-xsl/</ref></p>
+                </div>
+                <div type="slide">
+                    <head>Une première transformation</head>
+                    <p>La transformation la plus courante est certainement celle qui permet de passer d’un fichier DOCX à un fichier TEI !</p>
+                    <list>
+                        <item>Ouvrez l’archive <code>hugo.docx</code> avec OxygenXML</item>
+                        <item>Dans le navigateur d’archives sélectionnez le fichier <code>word/document.xml</code></item>
+                    </list>
+                    <p>OxygenXML propose plusieurs scénarios de transformation préconfigurés accessibles depuis le menu <graphic url="../assets/images/oxScenarios.png"/></p>
+                    <list>
+                        <item>sélectionnez le scénario <emph>DOCX TEI P5</emph> (transformation définie par les TEI <emph>Stylesheets</emph>)</item>
+                        <item>appliquez le scénario</item>
+                    </list>
+                    <p>En ligne de commande on indiquera simplement dans un terminal :</p>
+                    <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="bash">
+<![CDATA[docxtotei hugo.docx hugo.tei.xml]]>
+                    </egXML>
+                </div>
+                <div type="slide">
+                    <head>TEI P5 - XHTML</head>
+                    <p>Nous l’avons vu, d’autres scénarios sont disponibles pour effectuer des transformations <emph>vers</emph> ou <emph>depuis</emph> la TEI. Tentons maintenant de produire une sortie HTML.</p>
+                    <p>OxygenXML :</p>
+                    <list>
+                        
+                        <item>fichier à transformer : <code>hugo.xml</code></item>
+                        <item>scénario de transformation : <emph>TEI P5 XHTML</emph></item>
+                    </list>
+                    <p>Ligne de commande :</p>
+                    <list>
+                        <item><code>teitohtml hugo.xml hugo.html</code></item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>Paramétrer les sorties</head>
+                    <p>Les feuilles de transformation disposent de paramètres prédéfinis que l’on peut changer afin de modifier la sortie.</p>
+                    <p>Commençons par retirer la numérotation des chapitres.</p>
+                    <p>OxygenXML :</p>
+                    <list>
+                        
+                        <item>fichier à transformer : <code>hugo.xml</code></item>
+                        <item>éditez le scénario précédent (OxygenXML proposera de le dupliquer)</item>
+                        <item>dans <quote>Paramètres</quote>, modifiez <code>numberHeadings</code> pour désactiver la numérotation des chapitres</item>
+                        <item>relancez la transformation et comparez avec la sortie précédente</item>
+                    </list>
+                    <p>Ligne de commande (utilisation de saxon)</p>
+                    <list>
+                        <item><code>saxon /tmp/tei/share/xml/tei/stylesheet/html/html.xsl -o:hugo.html -s:./hugo.xml numberHeadings=false</code></item>
+                    </list>
+                    <p>De nombreux autres paramètres sont accessibles afin d’adapter rapidement la sortie. Par exemple, pour les gestion des notes :</p>
+                    <list>
+                        <item>footnoteBackLink : <code>'true'</code></item>
+                        <item>autoEndNotes : <code>'true'</code></item>
+                    </list>
+                    <!--<p>(joindre un fichier css avec <code>cssFile</code>, numéroter les paragraphes <code>numberParagraphs</code>, gérer le sommaire, etc.)</p>-->
+                </div>
+                <div type="slide">
+                    <head>Internationalisation</head>
+                    <p>Les TEI <emph>Stylesheets</emph> prennent également en charge l’internationalisation avec les paramètres suivants :</p>
+                    <list>
+                        <item>documentationLanguage : <code>'fr'</code></item>
+                        <item>lang : <code>'fr'</code></item>
+                        <item>doclang : <code>'fr'</code></item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>Cascading Style Sheet</head>
+                    <p>Essayons maintenant de rendre notre sortie HTML un peu plus séduisante avec un CSS personnalisé :</p>
+                    <list>
+                        <item>cssFile : <code>'chemin/vers/hugo.css'</code></item>
+                    </list>
+                    <p>Il est également possible d’indiquer une feuille de style pour l’impression avec le paramètre <code>cssPrintFile</code>.</p>
+                </div>
+                <div type="slide">
+                    <head>Inclure/importer une XSLT</head>
+                    <p>Outre l’utilisation des paramètres, les TEI <emph>Stylesheets</emph> peuvent être appelées à l’intérieur d’une autre feuille XSLT.</p>
+                    <list>
+                        <item><code>&lt;xsl:import/&gt;</code> : les règles du module dans lequel on importe ont la prééminence sur les règles du module importé</item>
+                        <item><code>&lt;xsl:include/&gt;</code> : pas de prééminence (erreur ou alerte)</item>
+                    </list>
+                    <p>Exercice</p>
+                    <list>
+                        <item>Créez une nouvelle feuille de transformation XSLT</item>
+                        <item>
+                            inclure la feuille de transformations <code>html.xsl</code> :
+                            <list>
+                                <item>Chemin OxygenXML : <code>${frameworks}/tei/xml/tei/stylesheet/html/html.xsl</code></item>
+                                <item>en ligne : <code>https://www.tei-c.org/release/xml/tei/stylesheet/html/html.xsl</code></item>
+                            </list>
+                        </item>
+                        <item>
+                            ajoutez les différents paramètres utilisés précédemment avec <code>&lt;xsl:param/&gt;</code>
+                            <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<xsl:param name="numberHeadings" select="'false'"/>
+<xsl:param name="autoEndNotes" select="'true'"/>
+<xsl:param name="footnoteBackLink" select="'true'"/>
+    
+<xsl:param name="documentationLanguage" select="'fr'"/>
+<xsl:param name="lang" select="'fr'"/>
+<xsl:param name="doclang" select="'fr'"/>
+    
+<xsl:param name="cssFile" select="'/chemin/vers/hugo.css'"/>]]>
+                            </egXML>
+                        </item>
+                        <item>Enfin, appliquez la transformation sur le fichier <code>hugo.xml</code>.</item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>Surcharger une règle</head>
+                    <p>Comment faire lorsque les besoins de personnalisation se font plus importants ?</p>
+                    <p>Nous l’avons vu l’instruction <code>&lt;xsl:import/&gt;</code> introduit la notion de <emph>prééminence</emph> des règles. Il devient alors aisé d’effectuer des surcharges voire de réécrire certaines règles.</p>
+                    <p>Exercice</p>
+                    <list>
+                        <item>Dans votre fichier XSLT, ajoutez une règle pour modifier le traitement des éléments <code>&lt;pb/&gt;</code></item>
+                        <item>Faites de même pour le footer <code>&lt;xsl:template name="stdfooter"/&gt;</code></item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>Pages simples/complexes</head>
+                    <p>Avec le paramètre <code>pageLayout</code>, il est possible de créer des pages simples ou complexes (<code>'Complex'</code>).</p>
+                    <p>Exercice</p>
+                    <list>
+                        <item>paramétrez <code>pageLayout</code> sur <code>'Complex'</code> ;</item>
+                        <item>ajoutez une navigation avec <code>&lt;xsl:param name="navbarFile" select="'/chemin/vers/navbar.xml'"/&gt;</code> ;</item>
+                        <item>
+                            Enfin, réécrivez la règle <code>&lt;xsl:template name="mainPage"&gt;</code>
+                            <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<xsl:template name="mainPage">
+    <xsl:param name="currentID"/>
+    <!-- header -->
+    <header>
+        <xsl:call-template name="hdr"/>
+        <xsl:call-template name="hdr2"/>
+    </header>
+    <main>
+        <xsl:apply-templates select="descendant-or-self::tei:TEI/tei:text/tei:front"/>
+        <xsl:apply-templates select="descendant-or-self::tei:TEI/tei:text/tei:body"/>
+    </main>
+    <script src="./hugo.js">/**/</script>
+</xsl:template>]]></egXML>
+                        </item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>Les profiles</head>
+                    <p>Avec ce mécanisme, on peut créer des profiles personnels (intérêt quand on utilise les TEI <emph>Stylesheets</emph> en ligne de commande).</p>
+                    <p>Les profiles doivent respecter le schéma suivant :</p>
+                    <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="bash">
+<![CDATA[└── stylesheets/
+    └── profiles/
+        └── $PROFILENAME
+            └── $FORMAT
+                ├── from.xsl
+                └── to.xsl]]>
+                    </egXML>
+                    <p>C’est dans les fichiers <code>from.xsl</code> et/ou <code>to.xsl</code> que l’on inclura, éventuellement, d’autres XSLT.</p>
+                    <p>Ces <emph>Profiles</emph> pourront être facilement appelés avec le paramètre <code>--profile</code> :</p>
+                    <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="bash">
+<![CDATA[teitohtml --profile=$PROFILENAME monfichier.xml monfichier.html]]>
+                    </egXML>
+                    <p>Le code des <emph>Stylesheets</emph> est modularisé pour faciliter les réutilisations. Le dossier <code>commons</code> par exemple contient les fichiers communs à toutes les transformations.</p>
+                </div>
+                <div type="slide">
+                    <head>\LaTeX</head>
+                    <p>Sebastian Rahtz était également très impliqué dans la communauté TeX, il n’est donc pas étonnant de voir des feuilles de transformation TEI vers LaTeX dans les TEI <emph>Stylesheets</emph>.</p>
+                    <p>OxygenXML ne propose pas de scénario par défaut pour ce type de transformation, mais on peut en configurer une :</p>
+                    <list>
+                        <item>chemin xsl : <code></code></item>
+                    </list>
+                    <p>Créons une édition poche du <emph>Dernier jour d’un condamné</emph> !</p>
+                    <list>
+                        <item>documentclass : <code>'book'</code></item>
+                        <item>classParameters : <code>'12pt,twoside'</code></item>
+                        <item>latexPaperSize : <code>'paperheight=18cm,paperwidth=11cm'</code></item>
+                        <item>latexGeometryOptions : <code>'twoside,lmargin=1.5cm,rmargin=1.5cm,tmargin=1.5cm,bmargin=1.5cm,marginparwidth=0.75in'</code></item>
+                        <item>numberHeadings : <code>'false'</code></item>
+                        <item>documentationLanguage : <code>'fr'</code></item>
+                        <item>lang : <code>'fr'</code></item>
+                        <item>doclang : <code>'fr'</code></item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>ODD By Example</head>
+                    <p>La feuille de transformation <code>oddbyexample.xsl</code> permet de générer automatiquement un schéma ODD à partir d’une instance TEI ou d’un corpus de fichiers.</p>
+                    <p>OxygenXML :</p>
+                    <list>
+                        <item>Chemin xsl : <code>${frameworks}/tei/xml/tei/stylesheet/tools/oddbyexample.xsl</code></item>
+                        <item>Options avancées/Template ("-it") : <code>main</code></item>
+                    </list>
+                    <p>Ligne de commande :</p>
+                    <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="bash">
+<![CDATA[saxon /tmp/tei/share/xml/tei/stylesheet/tools/oddbyexample.xsl -o:./hugo.odd.xml -it:main -s:./hugo.xml]]>
+                    </egXML>
+                </div>
+                <div type="slide">
+                    <head>Bibliographie</head>
+                    <list>
+                        <item>Rahtz, Sebastian, Working with TEI Stylesheets.</item>
+                        <item>Burnard, Lou et Emmanuel Château-Dutier, L’édition critique des sources manuscrites avec la TEI. &lt;<ref target="https://github.com/tei-fr/formationEnc2017-10">https://github.com/tei-fr/formationEnc2017-10</ref>&gt;</item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>The End</head>
+                    <p>&lt;merci/&gt;</p>
+                </div>
+            </div>
+        </body>
+    </text>
+</TEI>

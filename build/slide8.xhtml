@@ -1,0 +1,51 @@
+<!DOCTYPE html
+  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>CEEN 2026XSLT pour les paresseux</title>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
+      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+   <body>
+      <main class="slide ">
+         
+         <h1>Paramétrer les sorties</h1>
+         
+         <p>Les feuilles de transformation disposent de paramètres prédéfinis que l’on peut changer
+            afin de modifier la sortie.</p>
+         
+         <p>Commençons par retirer la numérotation des chapitres.</p>
+         
+         <p>OxygenXML :</p>
+         
+         <ul>
+            
+            
+            <li>fichier à transformer : <code>hugo.xml</code></li>
+            
+            <li>éditez le scénario précédent (OxygenXML proposera de le dupliquer)</li>
+            
+            <li>dans Paramètres, modifiez <code>numberHeadings</code> pour désactiver la numérotation des chapitres</li>
+            
+            <li>relancez la transformation et comparez avec la sortie précédente</li>
+            </ul>
+         
+         <p>Ligne de commande (utilisation de saxon)</p>
+         
+         <ul>
+            
+            <li><code>saxon /tmp/tei/share/xml/tei/stylesheet/html/html.xsl -o:hugo.html -s:./hugo.xml numberHeadings=false</code></li>
+            </ul>
+         
+         <p>De nombreux autres paramètres sont accessibles afin d’adapter rapidement la sortie.
+            Par exemple, pour les gestion des notes :</p>
+         
+         <ul>
+            
+            <li>footnoteBackLink : <code>'true'</code></li>
+            
+            <li>autoEndNotes : <code>'true'</code></li>
+            </ul>
+         
+         </main><script>hljs.highlightAll();</script></body>
+</html>

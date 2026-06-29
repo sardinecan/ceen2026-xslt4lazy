@@ -1,0 +1,38 @@
+<!DOCTYPE html
+  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>CEEN 2026XSLT pour les paresseux</title>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
+      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+   <body>
+      <main class="slide ">
+         
+         <h1>Les profiles</h1>
+         
+         <p>Avec ce mécanisme, on peut créer des profiles personnels (intérêt quand on utilise
+            les TEI <em>Stylesheets</em> en ligne de commande).</p>
+         
+         <p>Les profiles doivent respecter le schéma suivant :</p>
+         
+         <pre><code class="language-bash">
+└── stylesheets/
+    └── profiles/
+        └── $PROFILENAME
+            └── $FORMAT
+                ├── from.xsl
+                └── to.xsl
+                    </code></pre>
+         
+         <p>C’est dans les fichiers <code>from.xsl</code> et/ou <code>to.xsl</code> que l’on inclura, éventuellement, d’autres XSLT.</p>
+         
+         <p>Ces <em>Profiles</em> pourront être facilement appelés avec le paramètre <code>--profile</code> :</p>
+         
+         <pre><code class="language-bash">
+teitohtml --profile=$PROFILENAME monfichier.xml monfichier.html
+                    </code></pre>
+         
+         <p>Le code des <em>Stylesheets</em> est modularisé pour faciliter les réutilisations. Le dossier <code>commons</code> par exemple contient les fichiers communs à toutes les transformations.</p>
+         </main><script>hljs.highlightAll();</script></body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html
+  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>CEEN 2026XSLT pour les paresseux</title>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
+      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+   <body>
+      <main class="slide ">
+         
+         <h1>Pages simples/complexes</h1>
+         
+         <p>Avec le paramètre <code>pageLayout</code>, il est possible de créer des pages simples ou complexes (<code>'Complex'</code>).</p>
+         
+         <p>Exercice</p>
+         
+         <ul>
+            
+            <li>paramétrez <code>pageLayout</code> sur <code>'Complex'</code> ;</li>
+            
+            <li>ajoutez une navigation avec <code>&lt;xsl:param name="navbarFile" select="'/chemin/vers/navbar.xml'"/&gt;</code> ;</li>
+            
+            <li>
+               Enfin, réécrivez la règle <code>&lt;xsl:template name="mainPage"&gt;</code>
+               
+               <pre><code class="language-xml">
+&lt;xsl:template name="mainPage"&gt;
+    &lt;xsl:param name="currentID"/&gt;
+    &lt;!-- header --&gt;
+    &lt;header&gt;
+        &lt;xsl:call-template name="hdr"/&gt;
+        &lt;xsl:call-template name="hdr2"/&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;xsl:apply-templates select="descendant-or-self::tei:TEI/tei:text/tei:front"/&gt;
+        &lt;xsl:apply-templates select="descendant-or-self::tei:TEI/tei:text/tei:body"/&gt;
+    &lt;/main&gt;
+    &lt;script src="./hugo.js"&gt;/**/&lt;/script&gt;
+&lt;/xsl:template&gt;</code></pre>
+               </li>
+            </ul>
+         </main><script>hljs.highlightAll();</script></body>
+</html>

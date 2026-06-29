@@ -1,0 +1,389 @@
+<!DOCTYPE html
+  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>CEEN 2026XSLT pour les paresseux</title>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
+      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+   <body>
+      <main class="slide ">
+         
+         <h1>Les TEI <em>Stylesheets</em></h1>
+         
+         <p>Les TEI <em>Stylesheets</em> sont une bibliothèque de feuilles XSLT (3.0) et XSL-FO développée par Sebastian Rahtz
+            et maintenue par le Consortium TEI.</p>
+         
+         <figure>
+            <img src="https://avatars.githubusercontent.com/u/795754?v=4" width="300px" />
+            
+            <figcaption>Sebastian Patrick Quintus Rahtz (S.P.Q.R) 1955-2016</figcaption>
+            </figure>
+         
+         <p>Elles permettent de convertir des documents TEI vers de nombreux formats (XHTML, LaTeX,
+            PDF, EPUB, DOCX, Markdown, etc.) et inversement !</p>
+         
+         
+         <figure>
+            
+            <table>
+               
+               <thead>
+                  <tr>
+                     
+                     <th>name</th>
+                     
+                     <th>Description</th>
+                     
+                     <th>from TEI</th>
+                     
+                     <th>to TEI</th>
+                     </tr>
+               </thead>
+               
+               <tr>
+                  
+                  <td>bibtex</td>
+                  
+                  <td>LaTeX BibTeX</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>cocoa</td>
+                  
+                  <td>Cocoa simple markup</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>csv</td>
+                  
+                  <td>Comma-separated values (TEI tables only)</td>
+                  
+                  <td>x</td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>docbook</td>
+                  
+                  <td>Docbook 5.0</td>
+                  
+                  <td>x</td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>docx</td>
+                  
+                  <td>Microsoft Word (OOXML)</td>
+                  
+                  <td>x</td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>dtd</td>
+                  
+                  <td>XML DTD (from ODD)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>epub3</td>
+                  
+                  <td>ePub version 3</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>epub</td>
+                  
+                  <td>ePub</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>fo</td>
+                  
+                  <td>XSL Formatting Objects</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>html5</td>
+                  
+                  <td>HTML5 </td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>html</td>
+                  
+                  <td>HTML (also used by ePub)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>json</td>
+                  
+                  <td>JSON (minimal)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>latex</td>
+                  
+                  <td>LaTeX</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>markdown</td>
+                  
+                  <td>Markdown</td>
+                  
+                  <td>x</td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>nlm</td>
+                  
+                  <td>NLM</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>odd</td>
+                  
+                  <td>TEI compiled ODD</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>odt</td>
+                  
+                  <td>OpenOffice (ODF)</td>
+                  
+                  <td>x</td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>p4</td>
+                  
+                  <td>TEI P4</td>
+                  
+                  <td></td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>pdf</td>
+                  
+                  <td>PDF (generated by running LaTeX)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>rdf</td>
+                  
+                  <td>RDF (CIDOC CRM)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>relaxng</td>
+                  
+                  <td>RELAX NG schema (from ODD)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>rnc</td>
+                  
+                  <td>RELAX NG schema (compact format)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>schematron</td>
+                  
+                  <td>Schematron schema (from ODD)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>tbx</td>
+                  
+                  <td>TBX</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>tcp</td>
+                  
+                  <td>Text Creation Partnership P4 XML</td>
+                  
+                  <td></td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>tite</td>
+                  
+                  <td>TEI Tite capture format</td>
+                  
+                  <td></td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>txt</td>
+                  
+                  <td>Plain text</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>verbatimxml </td>
+                  
+                  <td>Pretty-printed XML</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>wordpress</td>
+                  
+                  <td>Wordpress</td>
+                  
+                  <td></td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>xlsx</td>
+                  
+                  <td>Excel (OOXML)</td>
+                  
+                  <td></td>
+                  
+                  <td>x</td>
+                  </tr>
+               
+               <tr>
+                  
+                  <td>xsd</td>
+                  
+                  <td>W3C schema (from ODD)</td>
+                  
+                  <td>x</td>
+                  
+                  <td></td>
+                  </tr>
+               </table>
+            
+            <figcaption>Sebastian Rahtz, <a href="XSL stylesheets for TEI XML" target="_blank"><em>XSL Stylesheets for TEI XML</em></a>, 2014.</figcaption>
+            </figure>
+         </main><script>hljs.highlightAll();</script></body>
+</html>

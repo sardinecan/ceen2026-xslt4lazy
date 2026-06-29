@@ -1,0 +1,40 @@
+<!DOCTYPE html
+  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>CEEN 2026XSLT pour les paresseux</title>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
+      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+   <body>
+      <main class="slide ">
+         
+         <h1>Une première transformation</h1>
+         
+         <p>La transformation la plus courante est certainement celle qui permet de passer d’un
+            fichier DOCX à un fichier TEI !</p>
+         
+         <ul>
+            
+            <li>Ouvrez l’archive <code>hugo.docx</code> avec OxygenXML</li>
+            
+            <li>Dans le navigateur d’archives sélectionnez le fichier <code>word/document.xml</code></li>
+            </ul>
+         
+         <p>OxygenXML propose plusieurs scénarios de transformation préconfigurés accessibles
+            depuis le menu <img src="../assets/images/oxScenarios.png" /></p>
+         
+         <ul>
+            
+            <li>sélectionnez le scénario <em>DOCX TEI P5</em> (transformation définie par les TEI <em>Stylesheets</em>)</li>
+            
+            <li>appliquez le scénario</li>
+            </ul>
+         
+         <p>En ligne de commande on indiquera simplement dans un terminal :</p>
+         
+         <pre><code class="language-bash">
+docxtotei hugo.docx hugo.tei.xml
+                    </code></pre>
+         </main><script>hljs.highlightAll();</script></body>
+</html>
